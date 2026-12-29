@@ -1,0 +1,175 @@
+/*
+ * ElectrifyingTheUS look for the public ticket pages: Arial, round buttons, soft panels, large targets.
+ * Colors and logos are NOT here. They are pretix settings of each organizer, and everything below reads them
+ * through pretix's own variables, so a new organizer needs no CSS.
+ * The "based on pretix" footer link is a license condition. Never hide it.
+ */
+
+:root {
+  --pretix-font-family-sans-serif: Arial, Helvetica, sans-serif;
+  --pretix-border-radius-small: 10px;
+  --pretix-border-radius-base: 14px;
+  --pretix-border-radius-large: 14px;
+}
+
+body {
+  font-family: var(--pretix-font-family-sans-serif);
+  font-size: 16px;
+  line-height: 1.5;
+  color: #0b1220;
+  background: #eef1f5 linear-gradient(color-mix(in srgb, var(--pretix-brand-primary) 14%, #eef1f5), #eef1f5 420px) no-repeat;
+}
+
+h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+h2.content-header { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); }
+h2.content-header small { display: block; margin-top: .4rem; font-size: 1.125rem; font-weight: 600; color: #3b4757; }
+
+.container.main-box {
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgb(11 18 32 / .08), 0 12px 32px rgb(11 18 32 / .08);
+}
+@media (min-width: 768px) {
+  .container.main-box { max-width: 1040px; padding: 12px 32px 8px; margin-bottom: 48px; }
+  .container.page-header-links { max-width: 1040px; }
+}
+@media (max-width: 767px) {
+  .container.main-box { border-radius: 22px 22px 0 0; box-shadow: none; }
+}
+.page-header { border-bottom: 0; margin-top: 16px; }
+/* ETUS's logo has small lettering, so it needs room to stay readable. */
+.page-header .organizer-logo, .page-header .event-logo { max-height: 112px; width: auto; }
+
+/* Buttons and fields at least 44 px tall */
+.btn:not(.btn-xs):not(.btn-sm), .form-control:not(textarea), .input-item-count { min-height: 44px; }
+.btn:not(.btn-xs):not(.btn-sm) { display: inline-flex; align-items: center; justify-content: center; gap: .4em; padding-inline: 20px; font-weight: 600; }
+.btn.btn-block { display: flex; width: 100%; }
+.btn-lg, .btn-primary:not(.btn-xs):not(.btn-sm) { border-radius: 999px; }
+.form-control { font-size: 16px; } /* iPhones zoom into smaller fields */
+.form-control:not(:focus) { border-color: rgb(11 18 32 / .5); }
+
+a:focus-visible, .btn:focus-visible, .form-control:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--pretix-brand-primary);
+  outline-offset: 2px;
+}
+
+.panel, .alert { border-radius: 14px; overflow: hidden; }
+.price small, .price p { line-height: 1.35; }
+.locales a { display: inline-block; padding: 10px 8px; }
+footer nav { font-size: 14px; }
+footer nav a { padding: 8px 2px; text-decoration: underline; }
+code { overflow-wrap: anywhere; white-space: normal; }
+
+/* Quantity steppers: the - and + buttons are full 44 px touch targets, not 40 px wide. */
+.input-item-count-group .btn { min-width: 44px; }
+
+/* Payment choices read as choices: white option cards with a real radio in the brand color, a clear
+   hover, and the chosen one outlined and tinted, instead of grey bars with a small grey dot. */
+fieldset.accordion-panel > legend.accordion-radio > .panel-heading {
+  display: flex; align-items: center; min-height: 56px; padding: 12px 16px; cursor: pointer;
+  background: #fff; border: 1px solid rgb(11 18 32 / .25); border-radius: 14px;
+  transition: border-color .15s ease-out, background-color .15s ease-out;
+}
+fieldset.accordion-panel > legend.accordion-radio > .panel-heading:hover { border-color: var(--pretix-brand-primary); }
+fieldset.accordion-panel > legend.accordion-radio > .panel-heading:has(input:checked) {
+  border: 2px solid var(--pretix-brand-primary); padding: 11px 15px;
+  background: color-mix(in srgb, var(--pretix-brand-primary) 7%, #fff);
+}
+fieldset.accordion-panel > legend.accordion-radio > .panel-heading:has(input:focus-visible) { outline: 3px solid var(--pretix-brand-primary); outline-offset: 2px; }
+.accordion-radio input[type="radio"] { width: 20px; height: 20px; margin: 0 12px 0 0; accent-color: var(--pretix-brand-primary); vertical-align: middle; }
+.panel:has(> .accordion-radio) { border: 0; box-shadow: none; background: transparent; margin-bottom: 10px; }
+@media (prefers-reduced-motion: reduce) { fieldset.accordion-panel > legend.accordion-radio > .panel-heading { transition: none; } }
+
+/* Links inside text are underlined, so they do not depend on color alone (WCAG 1.4.1). */
+p a:not(.btn), li a:not(.btn), .text-muted a, footer a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Even line breaks in headings, and figures that line up in prices and totals. */
+h1, h2, h3, .h1, .h2, .h3 { text-wrap: balance; }
+.price, .cart-row .price, .totalprice, td.text-right { font-variant-numeric: tabular-nums; }
+
+/* Small buttons and the order page's "Change details" links are still 44 px touch targets. */
+.btn-sm { min-height: 44px; display: inline-flex; align-items: center; gap: .4em; }
+a.h6 { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Modern look (replaces Bootstrap 3's grey panels, wells and square fields). One radius family (10 px fields,
+ * 16 px cards, pill buttons), two shadow levels, spacing from 4/8/12/16/24/32/48, labels quiet and values loud.
+ * ------------------------------------------------------------------------------------------------------------- */
+:root {
+  --evn-ink: #0b1220; --evn-muted: #4a5568; --evn-line: rgb(11 18 32 / .12); --evn-wash: color-mix(in srgb, var(--pretix-brand-primary) 6%, #fff);
+  --evn-shadow-1: 0 1px 2px rgb(11 18 32 / .06); --evn-shadow-2: 0 1px 2px rgb(11 18 32 / .06), 0 8px 24px rgb(11 18 32 / .08);
+  --evn-ring: 0 0 0 3px color-mix(in srgb, var(--pretix-brand-primary) 30%, transparent);
+}
+
+/* Header: logo left, language as a small segmented switch right. */
+.locales ul { display: inline-flex; gap: 2px; padding: 3px; margin: 0; background: #f1f3f7; border-radius: 999px; list-style: none; }
+.locales li { display: block; }
+.locales a { display: block; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--evn-muted); text-decoration: none; }
+.locales a.active { background: #fff; color: var(--evn-ink); box-shadow: var(--evn-shadow-1); }
+
+/* Event summary: where and when as one quiet card with icons in tinted circles. */
+.info-row { position: static; display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; margin: 0; background: var(--evn-wash); }
+.info-row:first-of-type { border-radius: 16px 16px 0 0; }
+.info-row:last-of-type { border-radius: 0 0 16px 16px; margin-bottom: 24px; }
+.info-row:only-of-type { border-radius: 16px; }
+.info-row + .info-row { border-top: 1px solid color-mix(in srgb, var(--pretix-brand-primary) 12%, #fff); }
+.info-row .info-row-icon { position: static; flex: none; width: 36px; height: 36px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--pretix-brand-primary); box-shadow: var(--evn-shadow-1); }
+.info-row-icon .fa { font-size: 18px; }
+.info-row p { margin: 7px 0 0; padding: 0; color: var(--evn-ink); }
+.info-row p > time:first-child { font-weight: 700; }
+.info-row p span { color: var(--evn-muted); }
+
+/* Ticket picker: each ticket type is a card row; price is the loud part. */
+.item-category { margin-top: 8px; }
+.product-row { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 12px; padding: 16px 20px; background: #fff;
+  border: 1px solid var(--evn-line); border-radius: 16px; box-shadow: var(--evn-shadow-1); transition: border-color .15s ease-out; }
+.product-row:hover { border-color: color-mix(in srgb, var(--pretix-brand-primary) 45%, #fff); }
+.product-row > [class*="col-"] { float: none; padding: 0; }
+.product-row > .clearfix, .product-row::before, .product-row::after { display: none; }
+.product-row .product-description { padding-right: 16px; }
+.product-row h4 { margin: 0 0 4px; font-size: 1.125rem; }
+.product-row .product-description p, .product-row .availability-box small { color: var(--evn-muted); font-size: 14px; margin: 0; }
+.product-row .price { font-size: 1.25rem; font-weight: 700; color: var(--evn-ink); text-align: right; padding-right: 16px; }
+.product-row .price small { display: block; font-size: 12px; font-weight: 500; color: var(--evn-muted); }
+.input-item-count-group { display: inline-flex; align-items: center; border: 1px solid var(--evn-line); border-radius: 999px; padding: 2px; background: #fff; }
+.input-item-count-group .btn { border: 0; border-radius: 999px; background: transparent; font-size: 20px; font-weight: 600; color: var(--pretix-brand-primary); }
+.input-item-count-group .btn:hover { background: var(--evn-wash); }
+.input-item-count-group .form-control { width: 48px; border: 0; text-align: center; font-weight: 700; background: transparent; box-shadow: none; padding: 0; }
+@media (max-width: 767px) {
+  .product-row .product-description { flex-basis: 100%; padding: 0 0 12px; }
+  .product-row .price { text-align: left; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .product-row { transition: none; } }
+
+/* "Already ordered?": a helper, not a second main action, so it is quieter. */
+aside.front-page { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--evn-line); }
+aside.front-page h2 { font-size: 1.125rem; margin: 0 0 6px; }
+aside.front-page p { color: var(--evn-muted); font-size: 15px; }
+
+/* Panels (cart, checkout sections, order details) as clean white cards, not grey-headed boxes. */
+.panel { border: 1px solid var(--evn-line); border-radius: 16px; box-shadow: var(--evn-shadow-1); }
+.panel > .panel-heading { background: #fff; border-bottom: 1px solid var(--evn-line); padding: 14px 20px; color: var(--evn-ink); }
+.panel > .panel-heading .panel-title { font-weight: 700; font-size: 1.0625rem; }
+.panel > .panel-body { padding: 20px; }
+.well { background: var(--evn-wash); border: 0; border-radius: 16px; box-shadow: none; }
+
+/* Fields: soft radius, clear border, a visible ring on focus. */
+.form-control { border-radius: 10px; box-shadow: none; }
+.form-control:focus { border-color: var(--pretix-brand-primary); box-shadow: var(--evn-ring); outline: 0; }
+.form-control:focus-visible { outline: 0; }
+label, .control-label { font-weight: 600; color: var(--evn-ink); }
+.help-block { color: var(--evn-muted); font-size: 14px; }
+.btn-default { border-color: var(--evn-line); border-radius: 999px; background: #fff; color: var(--evn-ink); }
+.btn-default:hover { border-color: var(--pretix-brand-primary); color: var(--pretix-brand-primary); background: #fff; }
+.btn-primary { box-shadow: 0 1px 2px rgb(11 18 32 / .12); }
+
+/* Notices: rounded, tinted, no heavy blocks. pretix repeats the test-mode notice at the bottom; one is enough. */
+.alert { border-radius: 14px; border-width: 1px; box-shadow: none; }
+body:has(main .alert-testmode, main > .alert-warning) footer .alert-testmode { display: none; }
+
+/* Footer: small and calm under the card. */
+footer nav { text-align: center; color: var(--evn-muted); }

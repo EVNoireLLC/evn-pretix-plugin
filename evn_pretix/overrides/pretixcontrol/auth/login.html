@@ -1,0 +1,3 @@
+{% extends "pretixcontrol/auth/login.html" %}{% load i18n static evn_demo %}
+{# pretix's own page, plus the ETUS stylesheet (brand.py), and the local demo's automatic sign-in (templatetags/evn_demo.py). #}
+{% block content %}{% evn_demo_signin %}{% get_current_language as lang %}<link rel="stylesheet" href="{% static "evn_pretix/admin.css" %}"><script src="{% static "evn_pretix/a11y.js" %}" data-lang="{{ lang }}"></script>{{ block.super }}{% endblock %}

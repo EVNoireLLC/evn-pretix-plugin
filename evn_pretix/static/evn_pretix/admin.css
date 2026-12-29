@@ -1,0 +1,141 @@
+/*
+ * ElectrifyingTheUS's look on pretix's staff pages and sign-in pages (brand.py). pretix's admin reads its colors from
+ * the CSS variables below, so replacing them recolors buttons, links, tabs and labels without touching pretix's own
+ * styles. The values are the official EVNOIRE Royal Blue (#0d4ab2) and Forest Green (#197e31), worked out the way pretix's SCSS does
+ * (lighten, darken, tint and shade), so pretix's light and dark shades keep their contrast.
+ * The "based on pretix" footer link is a condition of pretix's license. Never hide it.
+ */
+
+:root {
+  --pretix-font-family-sans-serif: Arial, Helvetica, sans-serif;
+  --pretix-link-contrast-color: #0d4ab2;
+  --pretix-link-hover-contrast-color: #0a3682;
+  --pretix-brand-primary: #0d4ab2;
+  --pretix-brand-primary-lighten-5: #0f54ca;
+  --pretix-brand-primary-lighten-20: #357af0;
+  --pretix-brand-primary-lighten-30: #6499f4;
+  --pretix-brand-primary-lighten-40: #94b9f7;
+  --pretix-brand-primary-lighten-48: #bad2fa;
+  --pretix-brand-primary-lighten-50: #c3d8fb;
+  --pretix-brand-primary-lighten-53: #d2e1fc;
+  --pretix-brand-primary-lighten-55: #dbe7fc;
+  --pretix-brand-primary-darken-5: #0b409a;
+  --pretix-brand-primary-darken-10: #0a3682;
+  --pretix-brand-primary-darken-15: #082c6b;
+  --pretix-brand-primary-darken-17: #072861;
+  --pretix-brand-primary-darken-20: #062253;
+  --pretix-brand-primary-darken-30: #030f23;
+  --pretix-brand-primary-tint-90: #e7edf7;
+  --pretix-brand-primary-shade-25: #0a3885;
+  --pretix-brand-primary-shade-42: #082b67;
+  --pretix-brand-primary-lighten-28-saturate-20: #4f90ff;
+  --pretix-brand-primary-lighten-23-saturate-2: #4183f3;
+  --pretix-brand-success: #197e31;
+  --pretix-brand-success-lighten-10: #21a942;
+  --pretix-brand-success-lighten-20: #2ad352;
+  --pretix-brand-success-lighten-30: #53dd74;
+  --pretix-brand-success-lighten-35: #68e185;
+  --pretix-brand-success-lighten-38: #75e48f;
+  --pretix-brand-success-lighten-40: #7ee596;
+  --pretix-brand-success-lighten-48: #a0ecb2;
+  --pretix-brand-success-lighten-50: #a8eeb9;
+  --pretix-brand-success-darken-5: #156929;
+  --pretix-brand-success-darken-10: #115320;
+  --pretix-brand-success-darken-12: #0f4b1d;
+  --pretix-brand-success-darken-15: #0c3e18;
+  --pretix-brand-success-darken-17: #0b3615;
+  --pretix-brand-success-darken-20: #082910;
+  --pretix-brand-success-darken-30: #000000;
+  --pretix-brand-success-tint-50: #8cbe98;
+  --pretix-brand-success-tint-85: #dcece0;
+  --pretix-brand-success-shade-25: #135e25;
+  --pretix-brand-success-shade-42: #0f491c;
+}
+
+body { font-family: var(--pretix-font-family-sans-serif); }
+h1, h2, h3, .h1, .h2, .h3 { font-weight: 600; }
+
+/* Top bar in ETUS blue with ETUS's white logo in place of pretix's icon */
+nav.navbar.navbar-inverse, .navbar-inverse { background-color: #0d4ab2; }
+.navbar-inverse .navbar-brand img { content: url("brand/etus-logo-white.png"); }
+.navbar-inverse .navbar-brand span { font-weight: 600; }
+.navbar-inverse .navbar-nav > li > a:focus-visible, .navbar-inverse .navbar-brand:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+/* Sign-in pages: ETUS's logo in place of pretix's, on a light ETUS blue */
+body:has(.form-signin) { background: #f2f6fc; }
+img.logo { content: url("brand/etus-logo.png"); width: 220px; }
+.form-signin { box-shadow: 0 7px 14px 0 rgb(13 74 178 / .10), 0 3px 6px 0 rgb(0 0 0 / .07); border-radius: 12px; }
+.form-signin .btn-primary { min-height: 44px; border-radius: 999px; font-weight: 600; }
+
+/* The few places pretix paints in its dark purple directly instead of through a variable: ETUS dark blue */
+.dashboard .widget-container-event .bottomrow a.orders { background: #0a3682; }
+.sidebar-nav li > a > .fa { color: #0a3682; }
+.sidebar-nav li > a > svg path { fill: #0a3682; }
+
+/* The event's date under its name in the top-left selector: pretix shows it at 70% opacity, which fails contrast. */
+span.context-meta { opacity: 1; color: var(--pretix-brand-primary-darken-10); }
+
+/* Links inside text are underlined, so they do not depend on color alone (WCAG 1.4.1). */
+p a:not(.btn), .text-muted a, footer a, .pagination-text a, .help-block a { text-decoration: underline; text-underline-offset: 2px; }
+a[href*="page_size="] { text-decoration: underline; text-underline-offset: 2px; }
+
+/* pretix's light grey small print (#8c8c8c, 3.4:1) darkened to pass 4.5:1 on white and on the grey panels. */
+.text-muted, small.text-muted, .help-block, .dashboard small { color: #5b6573; }
+
+/* Sign-in fields and links at least 44 px tall, like the button. */
+.form-signin .form-control { min-height: 44px; font-size: 16px; }
+.form-signin a { display: inline-flex; align-items: center; min-height: 44px; }
+h1 small, .h1 small { color: #5b6573; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Modern look for the staff pages (replaces Bootstrap 3's grey panels and square fields), same system as the shop:
+ * 10 px fields, 16 px cards, pill buttons, two shadow levels, quiet labels and loud numbers.
+ * ------------------------------------------------------------------------------------------------------------- */
+:root {
+  --evn-ink: #0b1220; --evn-muted: #4a5568; --evn-line: rgb(11 18 32 / .12); --evn-page: #f3f5f9;
+  --evn-wash: color-mix(in srgb, var(--pretix-brand-primary) 7%, #fff);
+  --evn-shadow-1: 0 1px 2px rgb(11 18 32 / .06); --evn-shadow-2: 0 1px 2px rgb(11 18 32 / .06), 0 8px 24px rgb(11 18 32 / .07);
+  --evn-ring: 0 0 0 3px color-mix(in srgb, var(--pretix-brand-primary) 30%, transparent);
+}
+body, #page-wrapper { background: var(--evn-page); color: var(--evn-ink); }
+#page-wrapper > .container-fluid { padding-top: 8px; padding-bottom: 32px; }
+#page-wrapper h1 { font-size: 34px; letter-spacing: -0.01em; margin: 20px 0 8px; }
+
+/* Sidebar: white, with the current page as a tinted pill instead of a grey bar. */
+.navbar-default.sidebar { background: #fff; border-right: 1px solid var(--evn-line); }
+.sidebar-nav .nav > li > a { border-radius: 10px; margin: 1px 8px; padding-top: 9px; padding-bottom: 9px; color: var(--evn-ink); }
+.sidebar-nav .nav > li > a:hover, .sidebar-nav .nav > li > a:focus { background: #f1f3f7; }
+.sidebar-nav .nav > li > a.active, .sidebar-nav .nav > li.active > a { background: var(--evn-wash); color: var(--pretix-brand-primary-darken-10); font-weight: 600; }
+.sidebar ul li { border-bottom: 0; }
+
+/* Panels as white cards. */
+.panel { border: 1px solid var(--evn-line); border-radius: 16px; box-shadow: var(--evn-shadow-1); overflow: hidden; }
+.panel > .panel-heading { background: #fff; border-bottom: 1px solid var(--evn-line); padding: 14px 20px; }
+.panel > .panel-heading .panel-title { font-weight: 700; font-size: 17px; color: var(--evn-ink); }
+.panel > .panel-body { padding: 20px; }
+.well { background: #fff; border: 1px solid var(--evn-line); border-radius: 16px; box-shadow: none; }
+
+/* Dashboard tiles: big numbers, quiet labels, soft cards with a lift on hover. */
+.dashboard .widget-container { border-radius: 16px; background: #fff; box-shadow: var(--evn-shadow-1); border: 1px solid var(--evn-line); transition: box-shadow .15s ease-out; }
+.dashboard .widget-container:hover { box-shadow: var(--evn-shadow-2); }
+.dashboard .widget .numwidget .num { font-weight: 700; color: var(--pretix-brand-primary); }
+.dashboard .widget .numwidget .text { color: var(--evn-muted); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .dashboard .widget-container { transition: none; } }
+
+/* Tables: quiet small headers, roomy rows, a light hover. */
+.table > thead > tr > th { font-size: 13px; font-weight: 600; color: var(--evn-muted); border-bottom: 1px solid var(--evn-line); background: transparent; }
+.table > tbody > tr > td { padding-top: 11px; padding-bottom: 11px; border-top: 1px solid var(--evn-line); vertical-align: middle; }
+.table-hover > tbody > tr:hover, .table > tbody > tr:hover { background: #f7f9fc; }
+
+/* Fields and buttons. */
+.form-control { border-radius: 10px; border-color: rgb(11 18 32 / .25); box-shadow: none; }
+.form-control:focus { border-color: var(--pretix-brand-primary); box-shadow: var(--evn-ring); }
+.btn { border-radius: 10px; font-weight: 600; }
+.btn-primary, .btn-success, .btn-danger { box-shadow: 0 1px 2px rgb(11 18 32 / .12); }
+.btn-default { background: #fff; border-color: var(--evn-line); color: var(--evn-ink); }
+.btn-default:hover { border-color: var(--pretix-brand-primary); color: var(--pretix-brand-primary); background: #fff; }
+.btn:focus-visible { outline: 3px solid var(--pretix-brand-primary); outline-offset: 2px; }
+.alert { border-radius: 14px; }
+.nav-tabs > li > a { border-radius: 10px 10px 0 0; }
+.label { border-radius: 999px; padding: .3em .7em; font-weight: 600; }
+.panel > .panel-heading { font-size: 15px; font-weight: 600; }

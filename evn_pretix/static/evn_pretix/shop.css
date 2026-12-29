@@ -1,0 +1,46 @@
+/*
+ * The ticket shop in the 15 Dec design's look, on top of evn.css: soft washes in the organization's color, a floating
+ * header, cards, and the ticket cards with QR codes on the order page (tickets.py).
+ * Only pretix's own variables are used, so each organization's color comes from its pretix settings.
+ * The "based on pretix" footer link is a license condition. Never hide it.
+ */
+body {
+  background:
+    radial-gradient(60rem 30rem at 0% -10%, color-mix(in srgb, var(--pretix-brand-primary) 16%, transparent), transparent 70%),
+    radial-gradient(50rem 28rem at 100% 0%, rgb(25 126 49 / .10), transparent 70%),
+    #eef1f5;
+  background-attachment: fixed;
+}
+
+/* Ticket cards on the order page */
+.evn-tickets { margin: 8px 0 28px; }
+.evn-tickets > h2 { font-size: 1.75rem; margin: 0 0 6px; }
+.evn-tickets > h3 { font-size: 1.25rem; margin: 20px 0 8px; }
+.evn-tickets > p { color: #3b4757; }
+.evn-tickets ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 16px; }
+.evn-ticket {
+  display: grid; grid-template-columns: 1fr auto; overflow: hidden;
+  background: #fff; border: 1px solid rgb(11 18 32 / .12); border-radius: 22px;
+  box-shadow: 0 1px 2px rgb(11 18 32 / .06), 0 8px 24px rgb(11 18 32 / .08);
+}
+.evn-ticket-main { padding: 22px 24px; }
+.evn-ticket-event { font-weight: 700; font-size: 1.375rem; line-height: 1.2; margin: 0 0 14px; color: #0b1220; }
+.evn-ticket dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px 24px; margin: 0; }
+.evn-ticket dt { font-size: 13px; font-weight: 600; color: #3b4757; }
+.evn-ticket dd { margin: 0; font-weight: 600; color: #0b1220; }
+/* The stub with the QR code carries the color, like a paper ticket's tear-off part. */
+.evn-ticket-code { padding: 18px 22px; border-left: 2px dashed rgb(11 18 32 / .2); background: color-mix(in srgb, var(--pretix-brand-primary) 7%, #fff); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.evn-qr { background: #fff; padding: 6px; border-radius: 12px; }
+.evn-qr svg { display: block; width: 168px; height: 168px; }
+.evn-ticket-ref { margin: 8px 0 0; font-weight: 700; letter-spacing: .04em; color: #0b1220; }
+.evn-ticket-hint { margin: 2px 0 0; font-size: 13px; color: #3b4757; }
+.evn-calendar { display: flex; flex-wrap: wrap; gap: 8px; }
+.evn-calendar .btn { border-radius: 999px; }
+@media (max-width: 600px) {
+  .evn-ticket { grid-template-columns: 1fr; }
+  .evn-ticket-code { border-left: 0; border-top: 2px dashed rgb(11 18 32 / .2); }
+}
+@media print {
+  body { background: #fff; }
+  .evn-ticket { box-shadow: none; break-inside: avoid; }
+}

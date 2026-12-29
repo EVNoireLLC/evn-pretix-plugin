@@ -1,0 +1,57 @@
+{% extends "pretixbase/email/simple_logo.html" %}
+{% comment %}
+ElectrifyingTheUS's email look on top of pretix's "Simple with logo" email, through the style hook it offers.
+The text and the order details are pretix's own. The last line is ours: overrides/pretixbase/email/email_footer.html.
+{% endcomment %}
+{% block addcss %}
+        body, .container {
+            background-color: #f2f6fc;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #14213d;
+            line-height: 1.55;
+        }
+        table.layout > tr > td,
+        table.layout > tbody > tr > td,
+        table.layout > thead > tr > td {
+            background-color: #ffffff;
+        }
+        table.layout > tbody > tr:first-child > td {
+            border-top: 6px solid #0d4ab2;
+            border-radius: 12px 12px 0 0;
+        }
+        table.layout > tbody > tr:last-child > td {
+            border-radius: 0 0 12px 12px;
+        }
+        .header h1, .header h2, .content h2, .content h3 {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #14213d;
+            letter-spacing: -0.01em;
+        }
+        .header h2 a {
+            color: #0d4ab2;
+        }
+        a, a:hover, a:focus {
+            color: #0d4ab2;
+        }
+        a.button {
+            background-color: #0d4ab2;
+            border-color: #0d4ab2;
+            border-radius: 999px;
+            color: #ffffff !important;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+        .order {
+            border-top: 1px solid #d9e2f0;
+            color: #4a5568;
+        }
+        .footer {
+            color: #4a5568;
+        }
+        .footer a {
+            color: #0a3682;
+        }
+        ::selection {
+            background: #0d4ab2;
+        }
+{% endblock %}

@@ -1,0 +1,28 @@
+{% load compress i18n static %}{% get_current_language as lang %}<!DOCTYPE html>
+{# The frame of pretix's error, "shop offline" and "continue in a new tab" pages. Their words are pretix's own. The credit at the bottom is a condition of pretix's license: never remove it. #}
+<html lang="{{ lang }}">
+<head>
+    <title>{% block title %}{% endblock %}</title>
+    {% compress css %}
+        <link rel="stylesheet" type="text/x-scss" href="{% static "pretixbase/scss/error.scss" %}" />
+    {% endcompress %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <link rel="icon" href="{% static "pretixbase/img/favicon.ico" %}">
+    <script type="text/javascript" src="{% static "pretixbase/js/errors.js" %}"></script>
+    {% block custom_header %}{% endblock %}
+    {% if css_theme %}
+        <link rel="stylesheet" type="text/css" href="{{ css_theme }}" />
+    {% endif %}
+    <link rel="stylesheet" href="{% static "evn_pretix/errors.css" %}">
+</head>
+<body>
+<main class="container">
+    <img class="evn-logo" src="{% static "evn_pretix/brand/etus-logo.png" %}" alt="ElectrifyingTheUS">
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    {% if poweredby %}{{ poweredby }}{% else %}<a href="https://electrifyingtheus.com" target="_blank" rel="noopener">powered by ElectrifyingTheUS</a> <a href="https://pretix.eu" target="_blank" rel="noopener">based on pretix</a> (<a href="{% url "source" %}" target="_blank" rel="noopener">{% trans "source code" %}</a>){% endif %}
+</footer>
+</body>
+</html>

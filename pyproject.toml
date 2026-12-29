@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evn-pretix"
+version = "1.2.0"
+description = "ElectrifyingTheUS look, organizations created on request from ElectrifyingTheUS, and automatic pre-event registrant lists for pretix"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.urls]
+Homepage = "https://github.com/EVNoireLLC/evn-pretix-plugin"
+
+[project.entry-points."pretix.plugin"]
+evn_pretix = "evn_pretix:PretixPluginMeta"
+
+[tool.setuptools]
+packages = ["evn_pretix", "evn_pretix.migrations", "evn_pretix.templatetags"]
+
+[tool.setuptools.package-data]
+evn_pretix = [
+  "static/evn_pretix/*", "static/evn_pretix/brand/*", "static/evn_pretix/fonts/*", "overrides/*.html", "overrides/pretixcontrol/auth/*",
+  "overrides/pretixbase/email/*", "static_first/pretixbase/img/*.ico", "static_first/pretixbase/img/icons/*",
+  "templates/evn_pretix/email/*",
+]
